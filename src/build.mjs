@@ -269,7 +269,10 @@ function layout({ l, file, pageKey, title, description, body, altFile, ogImage, 
 ${twin ? `<link rel="alternate" hreflang="${l}" href="${url(file)}">
 <link rel="alternate" hreflang="${other(l)}" href="${url(altFile)}">
 <link rel="alternate" hreflang="x-default" href="${url(tr ? file : altFile)}">` : ''}
+<link rel="icon" href="${a('favicon.ico')}" sizes="48x48">
 <link rel="icon" href="${a('favicon.svg')}" type="image/svg+xml">
+<link rel="icon" href="${a('favicon-96.png')}" type="image/png" sizes="96x96">
+<link rel="icon" href="${a('favicon-192.png')}" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="${a('apple-touch-icon.png')}">
 <link rel="preload" href="${a('assets/fonts/figtree.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${a('assets/fonts/fonts.css')}">
@@ -808,7 +811,7 @@ function write(file, html) {
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 // Static files the pages use, plus the admin panel and the clinic's original uploads (the panel shows them).
-for (const p of ['assets/css', 'assets/js', 'assets/img/uploads', 'assets/img/logo', 'assets/fonts', 'admin', 'favicon.svg', 'apple-touch-icon.png', 'share.jpg']) {
+for (const p of ['assets/css', 'assets/js', 'assets/img/uploads', 'assets/img/logo', 'assets/fonts', 'admin', 'favicon.svg', 'favicon.ico', 'favicon-48.png', 'favicon-96.png', 'favicon-192.png', 'apple-touch-icon.png', 'share.jpg']) {
   if (existsSync(path.join(ROOT, p))) cpSync(path.join(ROOT, p), path.join(OUT, p), { recursive: true });
 }
 for (const f of readdirSync(path.join(ROOT, 'assets/img')).filter((f) => f.startsWith('kedi-'))) {
