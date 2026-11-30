@@ -392,7 +392,7 @@ function home(l) {
         </div>
         <a class="ledge-item" href="${rel(file, PAGES.about[l])}">
           ${salim(file, '', { sizes: '56px', cls: 'ledge-item__avatar' })}
-          <span><small>${tr ? 'Kurucu veteriner hekim' : 'Founding veterinarian'}</small><b>${esc(CLINIC.vet)}</b></span>
+          <span><small>${tr ? 'Kurucu Veteriner Hekim' : 'Founding Veterinarian'}</small><b>${esc(CLINIC.vet)}</b></span>
         </a>
       </div>
     </div>
@@ -525,7 +525,7 @@ ${(ABOUT.paragraphs || []).map((p) => T(p, 'text', l)).filter(Boolean).map((p) =
   <div class="wrap split split--doc">
     <figure class="split__media portrait">${salim(file, (tr ? 'Veteriner Hekim ' : 'Veterinarian ') + CLINIC.vet, { sizes: '(max-width: 760px) 100vw, 45vw' })}</figure>
     <div class="split__text">
-      <p class="eyebrow">${tr ? 'Kurucu veteriner hekim' : 'Founding veterinarian'}</p>
+      <p class="eyebrow">${tr ? 'Kurucu Veteriner Hekim' : 'Founding Veterinarian'}</p>
       <h2 id="vet-title">${esc(CLINIC.vet)}</h2>
       <p>${esc(t('vet_text'))}</p>
       <a class="btn btn--primary" href="${wa(u.waText)}" ${ext}>${I.wa}<span>${u.bookWa}</span></a>
