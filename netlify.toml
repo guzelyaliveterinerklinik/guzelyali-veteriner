@@ -11,3 +11,17 @@
   for = "/admin/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# Tarayıcı güvenlik başlıkları (bütün sayfalar):
+# - başka sitelerin bu sayfaları çerçeve içinde göstermesini engeller (tıklama tuzağı / clickjacking)
+# - dosya türü tahminini kapatır, dışarıya giden adres bilgisini kısaltır
+# - kamera, mikrofon ve konum izinlerini kapatır (site bunları kullanmıyor)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    Content-Security-Policy = "frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
